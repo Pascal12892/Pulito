@@ -6,6 +6,15 @@
     <description>Updates für MacPutz</description>
     <language>de</language>
     <item>
+      <title>MacPutz 1.2</title>
+      <pubDate>Wed, 09 Dec 2026 09:54:30 GMT</pubDate>
+      <sparkle:version>120</sparkle:version>
+      <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Schutzscan.</p><ul><li><b>Sicherheitseinstellungen:</b> Gatekeeper, SIP, FileVault, Firewall, XProtect und Sicherheitsupdates auf einen Blick</li><li><b>Bekannte Adware und Malware</b> in Hintergrunddiensten, Apps und Library-Ordnern finden</li><li><b>Verdächtige Dienste:</b> aus /tmp oder versteckten Ordnern, mit ungültiger Signatur oder verwaist</li><li><b>Konfigurationsprofile</b> anzeigen</li><li>Schutzstatus in Übersicht und Menüleiste</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/MacPutz/releases/download/v1.2/MacPutz-1.2.dmg" type="application/octet-stream" sparkle:edSignature="oYCKmq/kk4vaBDKmY55dNfOvQu0G9vBHTYrh4tktGejZgPVB9X+LuEPJzfpgAlooargbKvRX2CS7AuzhJN8IDg==" length="1771384" />
+    </item>
+    <item>
       <title>MacPutz 1.1</title>
       <pubDate>Wed, 09 Dec 2026 09:46:55 GMT</pubDate>
       <sparkle:version>110</sparkle:version>
