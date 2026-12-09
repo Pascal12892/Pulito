@@ -6,6 +6,15 @@
     <description>Updates für MacPutz</description>
     <language>de</language>
     <item>
+      <title>MacPutz 1.3</title>
+      <pubDate>Wed, 09 Dec 2026 09:59:11 GMT</pubDate>
+      <sparkle:version>130</sparkle:version>
+      <sparkle:shortVersionString>1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Bericht für deine KI.</p><ul><li><b>Bericht-Knopf</b> in Schutz, Systemmüll, Große Dateien und Autostart</li><li><b>Gesamtbericht</b> in der Übersicht, führt fehlende Scans vorher aus</li><li><b>Für KI kopieren</b> oder <b>als .md-Datei sichern</b> – mit Anleitung, damit die KI erklärt, was Dateien und Dienste sind und ob man sie löschen kann</li><li>Nur Namen, Pfade, Größen und Signaturen, keine Dateiinhalte</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/MacPutz/releases/download/v1.3/MacPutz-1.3.dmg" type="application/octet-stream" sparkle:edSignature="7MJ6DYBpwq0RyMVkhuqAUMj3aNZAX/YvayNWIUGlqhXrZV0IDY/pY24QFVbYU3+2XJPFS/67b6howYBEm3InAQ==" length="1599072" />
+    </item>
+    <item>
       <title>MacPutz 1.2</title>
       <pubDate>Wed, 09 Dec 2026 09:54:30 GMT</pubDate>
       <sparkle:version>120</sparkle:version>
