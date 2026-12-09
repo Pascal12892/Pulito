@@ -406,62 +406,86 @@ extension View {
 struct JunkView: View {
     @Bindable var store = JunkStore.shared
     @State private var confirm = false
+    @State private var expanded: Set<String> = []
 
     var body: some View {
-        VStack(spacing: 0) {
+        ResultPage {
             PageHeader(title: "Systemmüll",
-                       subtitle: store.hasScanned ? "\(FileUtils.format(store.total)) gefunden, \(FileUtils.format(store.selectedSize)) ausgewählt"
-                                                  : "Caches, Logs und Entwickler-Reste finden.") {
-                Button { Task { await store.scan() } } label: { Label("Prüfen", systemImage: "magnifyingglass") }
+                       subtitle: "\(FileUtils.format(store.total)) gefunden · \(FileUtils.format(store.selectedSize)) ausgewählt") {
+                Button { Task { await store.scan() } } label: { Label("Erneut prüfen", systemImage: "arrow.clockwise") }
                     .disabled(store.isScanning || store.isCleaning)
-                ReportButton(sections: [.junk]) { if !store.hasScanned { await store.scan() } }
-                    .disabled(store.isScanning || store.isCleaning)
-                Button { confirm = true } label: { Label("Aufräumen", systemImage: "sparkles") }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(store.selectedSize == 0 || store.isScanning || store.isCleaning)
+                ReportButton(sections: [.junk])
             }
-            if let m = store.message {
-                Text(m).font(.callout).padding(8).frame(maxWidth: .infinity)
-                    .background(.green.opacity(0.15))
-            }
-            if store.isScanning || store.isCleaning {
-                Spacer()
-                ProgressView(store.isCleaning ? "Wird in den Papierkorb verschoben …" : "Wird geprüft …")
-                Spacer()
-            } else if !store.hasScanned {
-                EmptyHint(icon: "trash", text: "Klicke auf „Prüfen“")
+        } content: {
+            if let m = store.message { MessageBanner(text: m) }
+            if store.isScanning {
+                ProgressView("Wird geprüft …").frame(maxWidth: .infinity).padding(40)
+            } else if store.categories.allSatisfy({ $0.items.isEmpty }) {
+                GlassSection(title: nil) { EmptyHint(icon: "sparkles", text: "Kein Systemmüll gefunden") }
             } else {
-                List {
-                    ForEach($store.categories) { $cat in
-                        if !cat.items.isEmpty {
-                        DisclosureGroup {
-                            ForEach($cat.items) { $item in FileRow(item: $item) }
-                        } label: {
-                            HStack {
-                                Toggle("", isOn: Binding(
-                                    get: { !cat.items.isEmpty && cat.items.allSatisfy(\.selected) },
-                                    set: { v in for i in cat.items.indices { cat.items[i].selected = v } }
-                                )).labelsHidden().disabled(cat.items.isEmpty)
-                                Image(systemName: cat.icon).frame(width: 22).foregroundStyle(Color.accentColor)
-                                VStack(alignment: .leading) {
-                                    Text(cat.title).font(.headline)
-                                    Text(cat.detail).font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Text(FileUtils.format(cat.total)).monospacedDigit().font(.headline)
-                            }
-                            .padding(.vertical, 4)
-                        }
-                        }
-                    }
+                ForEach($store.categories) { $cat in
+                    if !cat.items.isEmpty { categoryCard($cat) }
                 }
             }
+        } dock: {
+            ActionDock(item: .junk, title: "Aufräumen",
+                       caption: store.selectedSize > 0 ? "\(FileUtils.format(store.selectedSize)) ausgewählt" : "Nichts ausgewählt",
+                       enabled: store.selectedSize > 0, busy: store.isCleaning) { confirm = true }
         }
         .confirmationDialog("\(FileUtils.format(store.selectedSize)) in den Papierkorb verschieben?", isPresented: $confirm) {
             Button("In den Papierkorb") { Task { await store.clean() } }
         } message: {
             Text("Die Dateien landen im Papierkorb. Du kannst sie von dort zurücklegen, bis du ihn leerst.")
         }
+    }
+
+    private func categoryCard(_ cat: Binding<JunkCategory>) -> some View {
+        let c = cat.wrappedValue
+        let open = expanded.contains(c.id)
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 12) {
+                Toggle("", isOn: Binding(
+                    get: { c.items.allSatisfy(\.selected) },
+                    set: { v in for i in cat.wrappedValue.items.indices { cat.wrappedValue.items[i].selected = v } }
+                )).labelsHidden().toggleStyle(.checkbox)
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        if open { expanded.remove(c.id) } else { expanded.insert(c.id) }
+                    }
+                } label: {
+                    HStack(spacing: 12) {
+                        IconChip(symbol: c.icon, item: .junk, size: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(c.title).font(.headline).foregroundStyle(.white)
+                            Text(c.detail).font(.caption).foregroundStyle(.white.opacity(0.65))
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(FileUtils.format(c.total)).font(.system(size: 17, weight: .semibold)).monospacedDigit().foregroundStyle(.white)
+                            Text("\(c.items.count) Einträge").font(.caption).foregroundStyle(.white.opacity(0.6))
+                        }
+                        Image(systemName: "chevron.down").foregroundStyle(.white.opacity(0.7))
+                            .rotationEffect(.degrees(open ? 0 : -90))
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(c.title) \(open ? "zuklappen" : "aufklappen")")
+            }
+            .padding(14)
+            if open {
+                RowDivider()
+                LazyVStack(spacing: 0) {
+                    ForEach(cat.items) { $item in
+                        FileRow(item: $item)
+                        RowDivider()
+                    }
+                }
+                .padding(.horizontal, 14)
+            }
+        }
+        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(.white.opacity(0.12)))
     }
 }
 
@@ -472,30 +496,38 @@ struct LargeFilesView: View {
     @State private var confirm = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            PageHeader(title: "Große Dateien", subtitle: store.hasScanned ? "\(store.items.count) Dateien, \(FileUtils.format(store.total))" : "Platzfresser in deinem Benutzerordner.") {
-                Picker("Ab", selection: $store.minMB) {
-                    Text("100 MB").tag(100); Text("500 MB").tag(500); Text("1 GB").tag(1000); Text("5 GB").tag(5000)
-                }.frame(width: 120)
-                Picker("Unbenutzt", selection: $store.age) {
-                    Text("egal").tag(0); Text("> 3 Monate").tag(90); Text("> 1 Jahr").tag(365)
-                }.frame(width: 170)
+        ResultPage {
+            PageHeader(title: "Große Dateien", subtitle: "\(store.items.count) Dateien · \(FileUtils.format(store.total))") {
+                Picker("", selection: $store.minMB) {
+                    Text("ab 100 MB").tag(100); Text("ab 500 MB").tag(500); Text("ab 1 GB").tag(1000); Text("ab 5 GB").tag(5000)
+                }.labelsHidden().frame(width: 110)
+                Picker("", selection: $store.age) {
+                    Text("alle").tag(0); Text("unbenutzt > 3 Monate").tag(90); Text("unbenutzt > 1 Jahr").tag(365)
+                }.labelsHidden().frame(width: 170)
                 Button { Task { await store.scan() } } label: { Label("Suchen", systemImage: "magnifyingglass") }
                     .disabled(store.isScanning)
-                ReportButton(sections: [.large]) { if !store.hasScanned { await store.scan() } }
-                Button { confirm = true } label: { Label("Entfernen", systemImage: "trash") }
-                    .buttonStyle(.borderedProminent).disabled(store.selectedSize == 0)
+                ReportButton(sections: [.large])
             }
-            if let message = store.message { Text(message).font(.callout).padding(8).frame(maxWidth: .infinity).background(.green.opacity(0.15)) }
+        } content: {
+            if let m = store.message { MessageBanner(text: m) }
             if store.isScanning {
-                Spacer(); ProgressView("Benutzerordner wird durchsucht …"); Spacer()
-            } else if !store.hasScanned {
-                EmptyHint(icon: "doc.badge.ellipsis", text: "Klicke auf „Suchen“")
+                ProgressView("Benutzerordner wird durchsucht …").frame(maxWidth: .infinity).padding(40)
             } else if store.items.isEmpty {
-                EmptyHint(icon: "checkmark.circle", text: "Keine Dateien gefunden")
+                GlassSection(title: nil) { EmptyHint(icon: "checkmark.circle", text: "Keine Dateien gefunden") }
             } else {
-                List($store.items) { $item in FileRow(item: $item) }
+                GlassSection(title: "Größte zuerst", icon: "arrow.down") {
+                    LazyVStack(spacing: 0) {
+                        ForEach($store.items) { $item in
+                            FileRow(item: $item)
+                            RowDivider()
+                        }
+                    }
+                }
             }
+        } dock: {
+            ActionDock(item: .large, title: "Entfernen",
+                       caption: store.selectedSize > 0 ? "\(FileUtils.format(store.selectedSize)) ausgewählt" : "Dateien zum Entfernen anhaken",
+                       enabled: store.selectedSize > 0) { confirm = true }
         }
         .confirmationDialog("\(FileUtils.format(store.selectedSize)) in den Papierkorb verschieben?", isPresented: $confirm) {
             Button("In den Papierkorb") { Task { await store.remove() } }

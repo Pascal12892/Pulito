@@ -21,7 +21,8 @@
 ## Funktionen
 
 - **Neue Oberfläche** – jeder Bereich mit eigenem Farbverlauf, Startseite mit Glas-Emblem, Stichpunkten und rundem
-  Scan-Knopf; Ergebnisse direkt auf dem Verlauf. Seitenleiste mit Abzeichen (z. B. gefundener Müll, Updates) und
+  Scan-Knopf; Ergebnisse als Glas-Karten auf dem Verlauf, mit großem runden Aktionsknopf unten (Aufräumen,
+  Entfernen, Download entfernen, Deinstallieren, App Store). Seitenleiste mit Abzeichen (z. B. gefundener Müll, Updates) und
   Live-Werten für CPU, RAM und SSD.
 - **Rundum-Check** – ein Klick prüft Systemmüll, Schutz, Leistung und App-Updates auf einmal und zeigt eine
   Zusammenfassung mit Karten, die direkt zum jeweiligen Bereich führen.

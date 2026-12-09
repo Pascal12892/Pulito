@@ -148,6 +148,7 @@ struct ScanButton: View {
     let title: String
     let theme: ModuleTheme
     let busy: Bool
+    var diameter: CGFloat = 112
     let action: () -> Void
     @State private var hover = false
     @State private var pulse = false
@@ -155,17 +156,18 @@ struct ScanButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Circle().fill(theme.glow.opacity(0.35)).frame(width: 150).blur(radius: 30)
+                Circle().fill(theme.glow.opacity(0.35)).frame(width: diameter * 1.34).blur(radius: 30)
                     .scaleEffect(pulse ? 1.08 : 0.92)
                 Circle()
                     .fill(LinearGradient(colors: [theme.glow.opacity(0.95), theme.base], startPoint: .top, endPoint: .bottom))
-                    .frame(width: 112, height: 112)
+                    .frame(width: diameter, height: diameter)
                     .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 2))
                     .shadow(color: theme.glow.opacity(0.6), radius: hover ? 26 : 16)
                 if busy {
                     SpinnerRing()
                 } else {
-                    Text(title).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
+                    Text(title).font(.system(size: diameter > 100 ? 20 : 16, weight: .semibold)).foregroundStyle(.white)
+                        .multilineTextAlignment(.center).padding(.horizontal, 8)
                         .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
                 }
             }

@@ -341,6 +341,9 @@ struct ReportButton: View {
                 Label(title, systemImage: "doc.text.magnifyingglass")
             }
         }
+        .menuStyle(.button)
+        .buttonStyle(GlassButtonStyle())
+        .menuIndicator(.hidden)
         .fixedSize()
         .disabled(busy)
         .help("Bericht als Markdown – zum Einfügen in ChatGPT, Claude & Co., um Dateien erklären zu lassen")

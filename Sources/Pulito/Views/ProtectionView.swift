@@ -10,62 +10,63 @@ struct ProtectionView: View {
         showInfos ? store.findings : store.findings.filter { $0.severity >= .warning }
     }
     var infoCount: Int { store.findings.filter { $0.severity == .info }.count }
+    var allGood: Bool { store.threatCount == 0 && store.problemChecks == 0 }
 
     var body: some View {
-        VStack(spacing: 0) {
+        ResultPage {
             PageHeader(title: "Schutz", subtitle: subtitle) {
-                Button { Task { await store.scan() } } label: {
-                    Label(store.lastScan == nil ? "Scan starten" : "Erneut scannen", systemImage: "shield.lefthalf.filled")
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(store.isScanning)
-                ReportButton(sections: [.protection]) { if store.lastScan == nil { await store.scan() } }
+                Button { Task { await store.scan() } } label: { Label("Erneut scannen", systemImage: "arrow.clockwise") }
                     .disabled(store.isScanning)
+                ReportButton(sections: [.protection]).disabled(store.isScanning)
             }
-            if let m = store.message {
-                Text(m).font(.callout).padding(8).frame(maxWidth: .infinity).background(.green.opacity(0.15))
-            }
+        } content: {
+            if let m = store.message { MessageBanner(text: m) }
             if store.isScanning {
-                VStack(spacing: 10) {
-                    ProgressView()
-                    Text("Prüfe \(store.progress)").foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if store.lastScan == nil {
-                VStack(spacing: 12) {
-                    Image(systemName: "shield.lefthalf.filled").font(.system(size: 48)).foregroundStyle(.secondary)
-                    Text("Schutzscan").font(.title2.bold())
-                    Text("Prüft die Sicherheitseinstellungen deines Mac, Hintergrunddienste, installierte Apps und Library-Ordner auf bekannte Adware, verdächtige Orte und ungültige Signaturen.")
-                        .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 460)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView("Prüfe \(store.progress)").frame(maxWidth: .infinity).padding(40)
             } else {
-                List {
-                    Section("Sicherheitseinstellungen") {
-                        ForEach(store.checks) { check in CheckRow(check: check) }
+                // Großes Ergebnis oben
+                HStack(spacing: 16) {
+                    Image(systemName: allGood ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
+                        .font(.system(size: 40)).foregroundStyle(.white)
+                        .frame(width: 72, height: 72)
+                        .background(LinearGradient(colors: allGood ? [Color(hex: 0x5BE39B), Color(hex: 0x1B8F5A)] : [Color(hex: 0xFFB35C), Color(hex: 0xC0392B)],
+                                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                                    in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(allGood ? "Dein Mac ist geschützt" : "Ein paar Punkte solltest du ansehen")
+                            .font(.system(size: 22, weight: .semibold)).foregroundStyle(.white)
+                        Text("\(store.checks.filter(\.ok).count) von \(store.checks.count) Schutzfunktionen aktiv · \(store.threatCount) Funde")
+                            .foregroundStyle(.white.opacity(0.75))
                     }
-                    Section {
-                        if visibleFindings.isEmpty {
-                            Label("Keine Bedrohungen oder verdächtigen Einträge gefunden.", systemImage: "checkmark.shield.fill")
-                                .foregroundStyle(.green).padding(.vertical, 6)
-                        }
-                        ForEach(visibleFindings) { f in
-                            FindingRow(finding: f) { toRemove = f }
-                        }
-                    } header: {
-                        HStack {
-                            Text("Funde")
-                            Spacer()
-                            if infoCount > 0 {
-                                Toggle("\(infoCount) Hinweise zeigen", isOn: $showInfos).toggleStyle(.checkbox).font(.caption)
-                            }
-                        }
-                    }
-                    Section {
-                        Text("Pulito erkennt bekannte Adware-Familien, verdächtige Hintergrunddienste und veränderte Apps. Einen vollwertigen Virenscanner mit ständig aktualisierter Datenbank ersetzt das nicht – den Grundschutz übernimmt Apples XProtect, das oben mitgeprüft wird.")
-                            .font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                }
+                .glassCard()
+
+                GlassSection(title: "Sicherheitseinstellungen", icon: "lock.shield") {
+                    ForEach(Array(store.checks.enumerated()), id: \.element.id) { i, check in
+                        CheckRow(check: check)
+                        if i < store.checks.count - 1 { RowDivider() }
                     }
                 }
+
+                GlassSection(title: "Funde", icon: "magnifyingglass") {
+                    if infoCount > 0 {
+                        Toggle("\(infoCount) Hinweise zeigen", isOn: $showInfos).toggleStyle(.checkbox)
+                            .font(.caption).foregroundStyle(.white.opacity(0.8))
+                    }
+                } content: {
+                    if visibleFindings.isEmpty {
+                        Label("Keine Bedrohungen oder verdächtigen Einträge gefunden.", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(Color(hex: 0x7CF0AE)).padding(.vertical, 8)
+                    }
+                    ForEach(visibleFindings) { f in
+                        FindingRow(finding: f) { toRemove = f }
+                        RowDivider()
+                    }
+                }
+
+                Text("Pulito erkennt bekannte Adware-Familien, verdächtige Hintergrunddienste und veränderte Apps. Einen vollwertigen Virenscanner mit ständig aktualisierter Datenbank ersetzt das nicht – den Grundschutz übernimmt Apples XProtect, das oben mitgeprüft wird.")
+                    .font(.caption).foregroundStyle(.white.opacity(0.6))
             }
         }
         .confirmationDialog("„\(toRemove?.title ?? "")“ entfernen?",
@@ -82,7 +83,7 @@ struct ProtectionView: View {
     }
 
     private var subtitle: String {
-        guard let d = store.lastScan, !store.isScanning else { return "Sicherheit prüfen und Schadsoftware finden." }
+        guard let d = store.lastScan, !store.isScanning else { return "" }
         let t = store.threatCount, c = store.problemChecks
         let state = t == 0 && c == 0 ? "Alles in Ordnung" : "\(t) Funde, \(c) Einstellungen prüfen"
         return "\(state) · zuletzt \(d.formatted(date: .omitted, time: .shortened))"
@@ -92,19 +93,19 @@ struct ProtectionView: View {
 private struct CheckRow: View {
     let check: SecurityCheck
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
             Image(systemName: check.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                .foregroundStyle(check.ok ? .green : .orange).font(.title3)
+                .foregroundStyle(check.ok ? Color(hex: 0x7CF0AE) : Color(hex: 0xFFC46B)).font(.title3)
             VStack(alignment: .leading, spacing: 1) {
-                Text(check.title).font(.body.weight(.medium))
-                Text(check.detail).font(.caption).foregroundStyle(.secondary)
+                Text(check.title).font(.body.weight(.medium)).foregroundStyle(.white)
+                Text(check.detail).font(.caption).foregroundStyle(.white.opacity(0.65))
             }
             Spacer()
             if !check.ok, let s = check.settingsURL, let url = URL(string: s) {
-                Button("Einstellungen …") { NSWorkspace.shared.open(url) }
+                Button("Einstellungen …") { NSWorkspace.shared.open(url) }.buttonStyle(GlassButtonStyle())
             }
         }
-        .padding(.vertical, 3)
+        .padding(.vertical, 8)
     }
 }
 
@@ -114,9 +115,9 @@ private struct FindingRow: View {
 
     var color: Color {
         switch finding.severity {
-        case .danger: .red
-        case .warning: .orange
-        case .info: .secondary
+        case .danger: Color(hex: 0xFF6B6B)
+        case .warning: Color(hex: 0xFFC46B)
+        case .info: .white.opacity(0.6)
         }
     }
     var icon: String {
@@ -128,29 +129,30 @@ private struct FindingRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon).foregroundStyle(color).font(.title3)
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Text(finding.title).font(.body.weight(.medium)).lineLimit(1).truncationMode(.middle)
-                    Text(finding.severity.label).font(.caption2.bold()).padding(.horizontal, 5).padding(.vertical, 1)
-                        .background(color.opacity(0.18), in: Capsule()).foregroundStyle(color)
+                    Text(finding.title).font(.body.weight(.medium)).foregroundStyle(.white).lineLimit(1).truncationMode(.middle)
+                    Text(finding.severity.label).font(.caption2.bold()).padding(.horizontal, 6).padding(.vertical, 1)
+                        .background(color.opacity(0.22), in: Capsule()).foregroundStyle(color)
                 }
-                Text(finding.detail).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                Text(finding.detail).font(.caption).foregroundStyle(.white.opacity(0.65)).textSelection(.enabled)
             }
             Spacer()
             if let url = finding.url {
                 Button { FileUtils.revealInFinder(url) } label: { Image(systemName: "magnifyingglass") }
-                    .buttonStyle(.borderless).help("Im Finder zeigen")
+                    .buttonStyle(.borderless).foregroundStyle(.white.opacity(0.7)).help("Im Finder zeigen")
                 if finding.severity >= .warning || finding.launchLabel != nil {
-                    Button("Entfernen", role: .destructive, action: onRemove)
+                    Button("Entfernen", action: onRemove).buttonStyle(GlassButtonStyle())
                 }
             } else {
                 Button("Geräteverwaltung …") {
                     NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Profiles-Settings.extension")!)
                 }
+                .buttonStyle(GlassButtonStyle())
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 8)
     }
 }
