@@ -33,6 +33,14 @@
     starten; Programme mit ungültiger Signatur; verwaiste Dienste; installierte Konfigurationsprofile.
     Funde lassen sich direkt in den Papierkorb verschieben.
   - Kein Ersatz für einen Virenscanner mit Signatur-Datenbank – den Grundschutz übernimmt XProtect.
+- **Leistung** – Leistungsscan wie bei CleanMyMac:
+  - *Zustand:* Speicherdruck, Auslagerung (Swap), Zeit seit dem letzten Neustart, freier Speicherplatz, Temperatur
+    bzw. Drosselung, Stromsparmodus, Anzahl der Hintergrunddienste und Spotlight – jeweils mit Bewertung und Tipp.
+  - *Größte Verbraucher:* Programme nach Prozessor- und Speicherverbrauch, mit allen Hilfsprozessen zusammengefasst;
+    Apps lassen sich direkt beenden.
+  - *Wartung:* DNS-Cache leeren, Arbeitsspeicher freigeben, Vorschau-Cache zurücksetzen, „Öffnen mit“-Liste neu
+    aufbauen, Schriften-Cache leeren, Finder und Dock neu starten, lokale Time-Machine-Schnappschüsse ausdünnen,
+    Spotlight-Index neu aufbauen. Aufgaben mit 🔒 fragen über macOS nach dem Admin-Passwort.
 - **Cloud** – Cloud-Bereinigung für iCloud Drive, Google Drive, OneDrive, Dropbox & Co.: zeigt, welche Cloud-Dateien
   auf dem Mac Platz belegen, und entfernt per **Download entfernen** nur die lokale Kopie – die Datei bleibt in der
   Cloud und lädt beim Öffnen wieder herunter. Filter nach letzter Nutzung. Erkennt auch Dienste im Modus „Spiegeln“
@@ -89,6 +97,7 @@ open build/Pulito.app
 | `Sources/Pulito/Scanners.swift` | Systemmüll, große Dateien, App-Reste, Autostart |
 | `Sources/Pulito/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
 | `Sources/Pulito/CloudScanner.swift` | Cloud-Bereinigung: lokale Kopien finden und entladen |
+| `Sources/Pulito/PerformanceScanner.swift` | Leistungsscan, größte Verbraucher, Wartungsaufgaben |
 | `Sources/Pulito/Report.swift` | Bericht als Markdown für KI, Export |
 | `Sources/Pulito/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
 | `Sources/Pulito/UpdateService.swift` | Sparkle-Updates |

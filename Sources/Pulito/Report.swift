@@ -42,7 +42,7 @@ final class LargeFilesStore {
 // MARK: - Bericht
 
 enum ReportSection: CaseIterable {
-    case protection, junk, cloud, large, startup
+    case performance, protection, junk, cloud, large, startup
 }
 
 /// Momentaufnahme der Scan-Ergebnisse, damit der Bericht im Hintergrund gebaut werden kann.
@@ -55,6 +55,9 @@ private struct ReportSnapshot: Sendable {
     var large: [CleanItem]?
     var cloud: [CloudProvider]?
     var cloudAge = 0
+    var perfChecks: [PerfCheck]?
+    var perfCPU: [ProcessGroup] = []
+    var perfMemory: [ProcessGroup] = []
     var largeMinMB = 0
     var largeAge = 0
     var diskFree: Int64 = 0
@@ -81,6 +84,9 @@ enum Report {
             large: large.hasScanned ? large.items : nil,
             cloud: CloudStore.shared.hasScanned ? CloudStore.shared.providers : nil,
             cloudAge: CloudStore.shared.age,
+            perfChecks: PerformanceStore.shared.lastScan != nil ? PerformanceStore.shared.checks : nil,
+            perfCPU: PerformanceStore.shared.topCPU,
+            perfMemory: PerformanceStore.shared.topMemory,
             largeMinMB: large.minMB, largeAge: large.age,
             diskFree: mon.diskFree, diskTotal: mon.diskTotal,
             memUsed: mon.memUsed, memTotal: mon.memTotal)
@@ -120,6 +126,7 @@ private enum ReportBuilder {
             case .junk: md += junk(s)
             case .large: md += large(s)
             case .cloud: md += cloud(s)
+            case .performance: md += performance(s)
             case .startup: md += startup()
             }
         }
@@ -152,6 +159,19 @@ private enum ReportBuilder {
             md += itemTable(c.items, withDate: false)
         }
         return md
+    }
+
+    // Leistung
+    private static func performance(_ s: ReportSnapshot) -> String {
+        var md = "## Leistung\n\n"
+        guard let checks = s.perfChecks else { return md + "_Nicht geprüft._\n\n" }
+        md += "| Bereich | Wert | Bewertung | Hinweis |\n|---|---|---|---|\n"
+        for c in checks { md += "| \(cell(c.title)) | \(cell(c.value)) | \(c.status.label) | \(cell(c.advice)) |\n" }
+        md += "\n### Größte Verbraucher – Prozessor\n\n_100 % entspricht einem voll ausgelasteten Kern._\n\n| Programm | CPU | Prozesse |\n|---|---|---|\n"
+        for g in s.perfCPU { md += "| \(cell(g.name)) | \(String(format: "%.0f %%", g.cpu)) | \(g.processes) |\n" }
+        md += "\n### Größte Verbraucher – Arbeitsspeicher\n\n| Programm | Speicher | Prozesse |\n|---|---|---|\n"
+        for g in s.perfMemory { md += "| \(cell(g.name)) | \(FileUtils.format(g.memory)) | \(g.processes) |\n" }
+        return md + "\n"
     }
 
     // Cloud

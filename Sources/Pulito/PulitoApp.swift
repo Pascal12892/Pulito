@@ -13,6 +13,7 @@ struct PulitoApp: App {
                 await JunkStore.shared.scan()
                 await LargeFilesStore.shared.scan()
                 await CloudStore.shared.scan()
+                await PerformanceStore.shared.scan()
                 let text = await Report.build(ReportSection.allCases)
                 try? text.write(toFile: path, atomically: true, encoding: .utf8)
                 exit(0)
