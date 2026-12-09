@@ -6,6 +6,15 @@
     <description>Updates für Pulito</description>
     <language>de</language>
     <item>
+      <title>Pulito 1.6</title>
+      <pubDate>Wed, 09 Dec 2026 10:23:16 GMT</pubDate>
+      <sparkle:version>160</sparkle:version>
+      <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: App-Updater.</p><ul><li><b>Neue Versionen finden</b> für alle Apps – über App Store, Update-Feeds der Hersteller, GitHub-Releases und Homebrew</li><li><b>Updates starten</b> per Knopf: App Store öffnen, App mit Updater öffnen oder Homebrew-Upgrade</li><li>Erkennt Apps, die sich <b>selbst aktualisieren</b>, und App-Store-Apps, die es dort <b>nicht mehr gibt</b></li><li>Updates auch im Bericht für deine KI</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Pulito/releases/download/v1.6/Pulito-1.6.dmg" type="application/octet-stream" sparkle:edSignature="xGpe8br82hUR31gMV1lx7SAuLwn66ddL2QNYCZzvnbnFgkNfVGXmx0Ozt5cAlkGnAg0hrnqR7mAMFAtPUJx/Bw==" length="2083715" />
+    </item>
+    <item>
       <title>Pulito 1.5</title>
       <pubDate>Wed, 09 Dec 2026 10:16:14 GMT</pubDate>
       <sparkle:version>150</sparkle:version>
