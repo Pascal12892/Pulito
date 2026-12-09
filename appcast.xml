@@ -6,6 +6,15 @@
     <description>Updates für Pulito</description>
     <language>de</language>
     <item>
+      <title>Pulito 1.5</title>
+      <pubDate>Wed, 09 Dec 2026 10:16:14 GMT</pubDate>
+      <sparkle:version>150</sparkle:version>
+      <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Leistungsscan.</p><ul><li><b>Zustand:</b> Speicherdruck, Auslagerung, Laufzeit seit Neustart, freier Platz, Temperatur, Hintergrunddienste und Spotlight – mit Bewertung und Tipp</li><li><b>Größte Verbraucher</b> nach Prozessor und Arbeitsspeicher, pro App zusammengefasst, Apps direkt beenden</li><li><b>Wartung:</b> DNS-Cache, Arbeitsspeicher, Vorschau-Cache, „Öffnen mit“-Liste, Schriften-Cache, Finder/Dock, Time-Machine-Schnappschüsse, Spotlight-Index</li><li>Leistung auch im Bericht für deine KI</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Pulito/releases/download/v1.5/Pulito-1.5.dmg" type="application/octet-stream" sparkle:edSignature="YlGPhgcQStz/nTdLUOk86k2RCrcWDI2niDT+IhW23N1g+sMfnDD2hQkQOsPGCoUpC97IonKFNbPNbsZPN8QPAg==" length="1955438" />
+    </item>
+    <item>
       <title>Pulito 1.4</title>
       <pubDate>Wed, 09 Dec 2026 10:09:52 GMT</pubDate>
       <sparkle:version>140</sparkle:version>
