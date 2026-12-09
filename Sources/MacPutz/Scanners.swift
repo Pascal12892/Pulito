@@ -7,6 +7,7 @@ import Observation
 enum SidebarItem: String, CaseIterable, Identifiable {
     case overview = "Übersicht"
     case junk = "Systemmüll"
+    case protection = "Schutz"
     case large = "Große Dateien"
     case uninstall = "Deinstallieren"
     case startup = "Autostart"
@@ -16,6 +17,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         switch self {
         case .overview: "gauge.with.dots.needle.33percent"
         case .junk: "trash"
+        case .protection: "shield.lefthalf.filled"
         case .large: "doc.badge.ellipsis"
         case .uninstall: "app.badge.checkmark"
         case .startup: "power"

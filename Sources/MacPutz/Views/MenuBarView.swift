@@ -16,6 +16,7 @@ struct MenuBarLabel: View {
 struct MenuBarView: View {
     let monitor = SystemMonitor.shared
     let junk = JunkStore.shared
+    let protection = ProtectionStore.shared
     let updates = UpdateService.shared
     @Environment(\.openWindow) private var openWindow
 
@@ -55,6 +56,26 @@ struct MenuBarView: View {
                     Text("Systemmüll")
                     Spacer()
                     Button("Prüfen") { Task { await junk.scan() } }
+                }
+            }
+            .font(.callout)
+
+            HStack {
+                Image(systemName: "shield.lefthalf.filled").frame(width: 18)
+                if protection.isScanning {
+                    Text("Schutzscan läuft …")
+                    Spacer()
+                    ProgressView().controlSize(.small)
+                } else if protection.lastScan != nil {
+                    let n = protection.threatCount + protection.problemChecks
+                    Text(n == 0 ? "Schutz: alles in Ordnung" : "Schutz: \(n) Punkte prüfen")
+                        .foregroundStyle(n == 0 ? Color.primary : Color.orange)
+                    Spacer()
+                    Button("Ansehen") { open(.protection) }
+                } else {
+                    Text("Schutz")
+                    Spacer()
+                    Button("Scannen") { Task { await protection.scan() } }
                 }
             }
             .font(.callout)

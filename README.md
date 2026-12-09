@@ -25,13 +25,21 @@
 - **Systemmüll** – Benutzer-Caches, Protokolle, Xcode-Daten (DerivedData, Geräte-Support, Simulator-Caches),
   npm-/pip-/Gradle-Caches, alte Installationsdateien (DMG, PKG) in Downloads und Mail-Anhänge. Vor dem Aufräumen
   siehst du jede Datei und wählst selbst aus.
+- **Schutz** – Schutzscan in zwei Teilen:
+  - *Sicherheitseinstellungen:* Gatekeeper, Systemintegritätsschutz, FileVault, Firewall, Stand von Apples
+    Virenschutz XProtect und automatische Sicherheitsupdates – mit Knopf direkt zur passenden Einstellung.
+  - *Funde:* bekannte Adware-, Scareware- und Malware-Familien (z. B. Adload, Pirrit, Shlayer, MacKeeper) in
+    Hintergrunddiensten, Apps und Library-Ordnern; Dienste, die aus `/tmp`, `/Users/Shared` oder versteckten Ordnern
+    starten; Programme mit ungültiger Signatur; verwaiste Dienste; installierte Konfigurationsprofile.
+    Funde lassen sich direkt in den Papierkorb verschieben.
+  - Kein Ersatz für einen Virenscanner mit Signatur-Datenbank – den Grundschutz übernimmt XProtect.
 - **Große Dateien** – Platzfresser ab 100 MB, 500 MB, 1 GB oder 5 GB finden, auf Wunsch nur solche, die seit Monaten
   nicht benutzt wurden.
 - **Deinstallieren** – eine App samt ihrer Reste in `~/Library` (Application Support, Caches, Einstellungen,
   Container, gespeicherter Zustand …) entfernen. Apple-Apps werden nicht angezeigt.
 - **Autostart** – Hintergrunddienste (LaunchAgents/-Daemons) anzeigen, eigene Agenten entfernen, Anmeldeobjekte
   in den Systemeinstellungen öffnen.
-- **Menüleiste** – CPU-Last direkt im Symbol, beim Klick CPU, RAM, freier Speicher, Akku und Systemmüll.
+- **Menüleiste** – CPU-Last direkt im Symbol, beim Klick CPU, RAM, freier Speicher, Akku, Systemmüll und Schutzstatus.
 - **Automatische Updates** über [Sparkle](https://sparkle-project.org) – neue Versionen kommen von selbst.
 
 ### Sicherheit
@@ -68,6 +76,7 @@ open build/MacPutz.app
 | `Sources/MacPutz/MacPutzApp.swift` | Einstieg: Hauptfenster, Menüleiste, Einstellungen |
 | `Sources/MacPutz/SystemMonitor.swift` | CPU, RAM, Speicher, Akku |
 | `Sources/MacPutz/Scanners.swift` | Systemmüll, große Dateien, App-Reste, Autostart |
+| `Sources/MacPutz/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
 | `Sources/MacPutz/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
 | `Sources/MacPutz/UpdateService.swift` | Sparkle-Updates |
 | `Sources/MacPutz/Views/` | Oberfläche |

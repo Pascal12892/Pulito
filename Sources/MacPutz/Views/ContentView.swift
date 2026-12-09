@@ -13,6 +13,7 @@ struct ContentView: View {
             switch nav.selection ?? .overview {
             case .overview: OverviewView()
             case .junk: JunkView()
+            case .protection: ProtectionView()
             case .large: LargeFilesView()
             case .uninstall: UninstallView()
             case .startup: StartupView()
@@ -27,6 +28,7 @@ struct ContentView: View {
 struct OverviewView: View {
     let monitor = SystemMonitor.shared
     let junk = JunkStore.shared
+    let protection = ProtectionStore.shared
     @State private var folders: [(String, Int64)] = []
     @State private var loadingFolders = false
 
@@ -55,8 +57,9 @@ struct OverviewView: View {
 
                 HStack(spacing: 14) {
                     tile("Systemmüll", "trash", junk.hasScanned ? FileUtils.format(junk.total) : "Noch nicht geprüft", .junk)
+                    tile("Schutz", "shield.lefthalf.filled", protectionText, .protection)
                     tile("Große Dateien", "doc.badge.ellipsis", "Platzfresser finden", .large)
-                    tile("Deinstallieren", "app.badge.checkmark", "Apps samt Resten entfernen", .uninstall)
+                    tile("Deinstallieren", "app.badge.checkmark", "Apps restlos entfernen", .uninstall)
                 }
                 .padding(.horizontal, 24)
 
@@ -87,6 +90,12 @@ struct OverviewView: View {
                 .padding(.bottom, 24)
             }
         }
+    }
+
+    private var protectionText: String {
+        guard protection.lastScan != nil else { return "Noch nicht geprüft" }
+        let n = protection.threatCount + protection.problemChecks
+        return n == 0 ? "Alles in Ordnung" : "\(n) Punkte prüfen"
     }
 
     private func tile(_ title: String, _ icon: String, _ text: String, _ target: SidebarItem) -> some View {
