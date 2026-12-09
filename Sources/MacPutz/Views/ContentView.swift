@@ -35,7 +35,12 @@ struct OverviewView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                PageHeader(title: "Übersicht", subtitle: "So geht es deinem Mac gerade.") { EmptyView() }
+                PageHeader(title: "Übersicht", subtitle: "So geht es deinem Mac gerade.") {
+                    ReportButton(sections: ReportSection.allCases, title: "Gesamtbericht") {
+                        if !protection.isScanning, protection.lastScan == nil { await protection.scan() }
+                        if !junk.hasScanned { await junk.scan() }
+                    }
+                }
 
                 GroupBox {
                     VStack(spacing: 14) {
@@ -141,6 +146,8 @@ struct JunkView: View {
                                                   : "Caches, Logs und Entwickler-Reste finden.") {
                 Button { Task { await store.scan() } } label: { Label("Prüfen", systemImage: "magnifyingglass") }
                     .disabled(store.isScanning || store.isCleaning)
+                ReportButton(sections: [.junk]) { if !store.hasScanned { await store.scan() } }
+                    .disabled(store.isScanning || store.isCleaning)
                 Button { confirm = true } label: { Label("Aufräumen", systemImage: "sparkles") }
                     .buttonStyle(.borderedProminent)
                     .disabled(store.selectedSize == 0 || store.isScanning || store.isCleaning)
@@ -193,57 +200,37 @@ struct JunkView: View {
 // MARK: - Große Dateien
 
 struct LargeFilesView: View {
-    @State private var items: [CleanItem] = []
-    @State private var minMB = 500
-    @State private var age = 0
-    @State private var scanning = false
-    @State private var scanned = false
+    @Bindable var store = LargeFilesStore.shared
     @State private var confirm = false
-    @State private var message: String?
-
-    var selectedSize: Int64 { items.filter(\.selected).reduce(0) { $0 + $1.size } }
 
     var body: some View {
         VStack(spacing: 0) {
-            PageHeader(title: "Große Dateien", subtitle: scanned ? "\(items.count) Dateien, \(FileUtils.format(items.reduce(0) { $0 + $1.size }))" : "Platzfresser in deinem Benutzerordner.") {
-                Picker("Ab", selection: $minMB) {
+            PageHeader(title: "Große Dateien", subtitle: store.hasScanned ? "\(store.items.count) Dateien, \(FileUtils.format(store.total))" : "Platzfresser in deinem Benutzerordner.") {
+                Picker("Ab", selection: $store.minMB) {
                     Text("100 MB").tag(100); Text("500 MB").tag(500); Text("1 GB").tag(1000); Text("5 GB").tag(5000)
                 }.frame(width: 120)
-                Picker("Unbenutzt", selection: $age) {
+                Picker("Unbenutzt", selection: $store.age) {
                     Text("egal").tag(0); Text("> 3 Monate").tag(90); Text("> 1 Jahr").tag(365)
                 }.frame(width: 170)
-                Button { Task { await scan() } } label: { Label("Suchen", systemImage: "magnifyingglass") }
-                    .disabled(scanning)
+                Button { Task { await store.scan() } } label: { Label("Suchen", systemImage: "magnifyingglass") }
+                    .disabled(store.isScanning)
+                ReportButton(sections: [.large]) { if !store.hasScanned { await store.scan() } }
                 Button { confirm = true } label: { Label("Entfernen", systemImage: "trash") }
-                    .buttonStyle(.borderedProminent).disabled(selectedSize == 0)
+                    .buttonStyle(.borderedProminent).disabled(store.selectedSize == 0)
             }
-            if let message { Text(message).font(.callout).padding(8).frame(maxWidth: .infinity).background(.green.opacity(0.15)) }
-            if scanning {
+            if let message = store.message { Text(message).font(.callout).padding(8).frame(maxWidth: .infinity).background(.green.opacity(0.15)) }
+            if store.isScanning {
                 Spacer(); ProgressView("Benutzerordner wird durchsucht …"); Spacer()
-            } else if !scanned {
+            } else if !store.hasScanned {
                 EmptyHint(icon: "doc.badge.ellipsis", text: "Klicke auf „Suchen“")
-            } else if items.isEmpty {
+            } else if store.items.isEmpty {
                 EmptyHint(icon: "checkmark.circle", text: "Keine Dateien gefunden")
             } else {
-                List($items) { $item in FileRow(item: $item) }
+                List($store.items) { $item in FileRow(item: $item) }
             }
         }
-        .confirmationDialog("\(FileUtils.format(selectedSize)) in den Papierkorb verschieben?", isPresented: $confirm) {
-            Button("In den Papierkorb") { Task { await remove() } }
+        .confirmationDialog("\(FileUtils.format(store.selectedSize)) in den Papierkorb verschieben?", isPresented: $confirm) {
+            Button("In den Papierkorb") { Task { await store.remove() } }
         }
-    }
-
-    private func scan() async {
-        scanning = true; message = nil
-        let min = Int64(minMB) * 1_000_000, days = age == 0 ? nil : age
-        items = await Task.detached { LargeFileScanner.scan(minSize: min, olderThanDays: days) }.value
-        scanning = false; scanned = true
-    }
-
-    private func remove() async {
-        let sel = items.filter(\.selected).map(\.url)
-        let r = await FileUtils.moveToTrash(sel)
-        message = "\(r.moved) Dateien in den Papierkorb verschoben" + (r.failed.isEmpty ? "." : ", \(r.failed.count) fehlgeschlagen.")
-        items.removeAll { $0.selected && !r.failed.contains($0.url) }
     }
 }

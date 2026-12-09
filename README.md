@@ -39,6 +39,12 @@
   Container, gespeicherter Zustand …) entfernen. Apple-Apps werden nicht angezeigt.
 - **Autostart** – Hintergrunddienste (LaunchAgents/-Daemons) anzeigen, eigene Agenten entfernen, Anmeldeobjekte
   in den Systemeinstellungen öffnen.
+- **Bericht für deine KI** – jede Scan-Ansicht hat einen Knopf **Bericht**, die Übersicht einen **Gesamtbericht**
+  (führt fehlende Scans vorher aus). Der Bericht ist Markdown mit Tabellen und einer Anleitung für die KI:
+  *Für KI kopieren* und in ChatGPT, Claude & Co. einfügen, oder *Als Datei sichern …* (`.md`) und hochladen.
+  Die KI erklärt dann, was einzelne Dateien und Dienste sind und ob man sie löschen kann.
+  Enthalten sind nur Namen, Pfade, Größen und Signaturen (Benutzerordner als `~`), keine Dateiinhalte.
+  Auch per Terminal: `/Applications/MacPutz.app/Contents/MacOS/MacPutz --report ~/Desktop/bericht.md`
 - **Menüleiste** – CPU-Last direkt im Symbol, beim Klick CPU, RAM, freier Speicher, Akku, Systemmüll und Schutzstatus.
 - **Automatische Updates** über [Sparkle](https://sparkle-project.org) – neue Versionen kommen von selbst.
 
@@ -77,6 +83,7 @@ open build/MacPutz.app
 | `Sources/MacPutz/SystemMonitor.swift` | CPU, RAM, Speicher, Akku |
 | `Sources/MacPutz/Scanners.swift` | Systemmüll, große Dateien, App-Reste, Autostart |
 | `Sources/MacPutz/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
+| `Sources/MacPutz/Report.swift` | Bericht als Markdown für KI, Export |
 | `Sources/MacPutz/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
 | `Sources/MacPutz/UpdateService.swift` | Sparkle-Updates |
 | `Sources/MacPutz/Views/` | Oberfläche |

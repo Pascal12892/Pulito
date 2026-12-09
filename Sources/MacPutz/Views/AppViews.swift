@@ -113,6 +113,7 @@ struct StartupView: View {
         VStack(spacing: 0) {
             PageHeader(title: "Autostart", subtitle: "Was beim Anmelden und im Hintergrund startet.") {
                 Button { reload() } label: { Label("Aktualisieren", systemImage: "arrow.clockwise") }
+                ReportButton(sections: [.startup])
                 Button {
                     NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")!)
                 } label: { Label("Anmeldeobjekte …", systemImage: "gearshape") }

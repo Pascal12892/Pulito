@@ -4,6 +4,20 @@ import SwiftUI
 struct MacPutzApp: App {
     init() {
         _ = SystemMonitor.shared
+        // `MacPutz --report bericht.md`: alle Scans ausführen, Bericht schreiben, beenden.
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--report"), args.count > i + 1 {
+            let path = args[i + 1]
+            Task { @MainActor in
+                await ProtectionStore.shared.scan()
+                await JunkStore.shared.scan()
+                await LargeFilesStore.shared.scan()
+                let text = await Report.build(ReportSection.allCases)
+                try? text.write(toFile: path, atomically: true, encoding: .utf8)
+                exit(0)
+            }
+            return
+        }
         _ = UpdateService.shared
     }
 

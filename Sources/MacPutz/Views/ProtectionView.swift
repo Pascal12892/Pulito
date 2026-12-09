@@ -19,6 +19,8 @@ struct ProtectionView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(store.isScanning)
+                ReportButton(sections: [.protection]) { if store.lastScan == nil { await store.scan() } }
+                    .disabled(store.isScanning)
             }
             if let m = store.message {
                 Text(m).font(.callout).padding(8).frame(maxWidth: .infinity).background(.green.opacity(0.15))
