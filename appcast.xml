@@ -6,6 +6,15 @@
     <description>Updates für Pulito</description>
     <language>de</language>
     <item>
+      <title>Pulito 1.8</title>
+      <pubDate>Wed, 09 Dec 2026 10:42:33 GMT</pubDate>
+      <sparkle:version>180</sparkle:version>
+      <sparkle:shortVersionString>1.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neu: Internet-Speedtest.</p><ul><li><b>Download und Upload</b> als große Anzeigen, gemessen über Apple-Server mit dem in macOS eingebauten networkQuality</li><li><b>Latenz und Reaktionsfähigkeit</b> unter Last, <b>WLAN-Signal</b> und Verbindungsrate zum Router</li><li><b>Reicht für …:</b> 4K-Streaming, Videocalls, Gaming und mehr auf einen Blick</li><li><b>Verlauf</b> der letzten Messungen, auch im Bericht für deine KI</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Pulito/releases/download/v1.8/Pulito-1.8.dmg" type="application/octet-stream" sparkle:edSignature="J2nKa/5P8jLWQ34MC0D2SxBiOEfczM6zYPThchAcKqxnVzJPXJF5yyemmFwiV/Xk8Ct34URP2c8XomZNhtbECQ==" length="2348963" />
+    </item>
+    <item>
       <title>Pulito 1.7</title>
       <pubDate>Wed, 09 Dec 2026 10:38:04 GMT</pubDate>
       <sparkle:version>170</sparkle:version>
