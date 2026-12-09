@@ -45,7 +45,8 @@ struct PulitoApp: App {
         Window("Pulito", id: "main") {
             ContentView()
         }
-        .defaultSize(width: 1000, height: 660)
+        .defaultSize(width: 1120, height: 720)
+        .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(after: .appInfo) {
                 Button("Nach Updates suchen …") { UpdateService.shared.checkForUpdates() }

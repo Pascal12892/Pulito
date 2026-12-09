@@ -20,7 +20,13 @@
 
 ## Funktionen
 
-- **Übersicht** – Festplatte, Arbeitsspeicher, Prozessor und Akku auf einen Blick. Dazu ein Balkendiagramm, welche
+- **Neue Oberfläche** – jeder Bereich mit eigenem Farbverlauf, Startseite mit Glas-Emblem, Stichpunkten und rundem
+  Scan-Knopf; Ergebnisse direkt auf dem Verlauf. Seitenleiste mit Abzeichen (z. B. gefundener Müll, Updates) und
+  Live-Werten für CPU, RAM und SSD.
+- **Rundum-Check** – ein Klick prüft Systemmüll, Schutz, Leistung und App-Updates auf einmal und zeigt eine
+  Zusammenfassung mit Karten, die direkt zum jeweiligen Bereich führen.
+
+- **Systemwerte** – Festplatte, Arbeitsspeicher, Prozessor und Akku auf einen Blick. Dazu ein Balkendiagramm, welche
   Ordner deinen Benutzerordner füllen.
 - **Systemmüll** – Benutzer-Caches, Protokolle, Xcode-Daten (DerivedData, Geräte-Support, Simulator-Caches),
   npm-/pip-/Gradle-Caches, alte Installationsdateien (DMG, PKG) in Downloads und Mail-Anhänge. Vor dem Aufräumen

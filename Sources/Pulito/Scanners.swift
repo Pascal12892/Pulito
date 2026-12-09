@@ -5,27 +5,27 @@ import Observation
 // MARK: - Navigation
 
 enum SidebarItem: String, CaseIterable, Identifiable {
-    case overview = "Übersicht"
+    case overview = "Rundum-Check"
     case junk = "Systemmüll"
     case protection = "Schutz"
-    case cloud = "Cloud"
     case performance = "Leistung"
+    case uninstall = "Deinstallieren"
     case updates = "Updates"
     case large = "Große Dateien"
-    case uninstall = "Deinstallieren"
+    case cloud = "Cloud"
     case startup = "Autostart"
 
     var id: Self { self }
     var icon: String {
         switch self {
-        case .overview: "gauge.with.dots.needle.33percent"
+        case .overview: "sparkles"
         case .junk: "trash"
         case .protection: "shield.lefthalf.filled"
         case .cloud: "icloud"
         case .performance: "speedometer"
         case .updates: "arrow.down.app"
-        case .large: "doc.badge.ellipsis"
-        case .uninstall: "app.badge.checkmark"
+        case .large: "doc.on.doc"
+        case .uninstall: "xmark.app"
         case .startup: "power"
         }
     }
@@ -36,6 +36,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
 final class Navigation {
     static let shared = Navigation()
     var selection: SidebarItem? = .overview
+    /// Bereiche ohne Scan (Deinstallieren, Autostart), die schon geöffnet wurden.
+    var opened: Set<SidebarItem> = []
 }
 
 // MARK: - Systemmüll
