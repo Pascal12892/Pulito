@@ -46,6 +46,13 @@ struct ModuleTheme {
                         features: [("memorychip", "Speicherdruck und Auslagerung"), ("thermometer.medium", "Temperatur und Laufzeit"),
                                    ("chart.bar", "Größte Verbraucher"), ("wrench.and.screwdriver", "Wartungsaufgaben")],
                         action: "Scannen")
+        case .speed:
+            ModuleTheme(deep: Color(hex: 0x2A0730), base: Color(hex: 0x9C2398), glow: Color(hex: 0xFF8BF0),
+                        title: "Internet",
+                        subtitle: "Wie schnell ist deine Verbindung wirklich? Gemessen über Apple-Server, direkt in macOS.",
+                        features: [("arrow.down", "Download und Upload"), ("timer", "Latenz und Reaktionsfähigkeit"),
+                                   ("wifi", "WLAN-Signal"), ("clock.arrow.circlepath", "Verlauf deiner Messungen")],
+                        action: "Starten")
         case .uninstall:
             ModuleTheme(deep: Color(hex: 0x170F45), base: Color(hex: 0x4A30B5), glow: Color(hex: 0xA48BFF),
                         title: "Deinstallieren",

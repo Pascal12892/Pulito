@@ -48,6 +48,9 @@
   - *Wartung:* DNS-Cache leeren, Arbeitsspeicher freigeben, Vorschau-Cache zurücksetzen, „Öffnen mit“-Liste neu
     aufbauen, Schriften-Cache leeren, Finder und Dock neu starten, lokale Time-Machine-Schnappschüsse ausdünnen,
     Spotlight-Index neu aufbauen. Aufgaben mit 🔒 fragen über macOS nach dem Admin-Passwort.
+- **Internet** – Speedtest mit dem in macOS eingebauten `networkQuality` über Apple-Server: Download, Upload,
+  Latenz und Reaktionsfähigkeit unter Last (RPM), WLAN-Signal und Verbindungsrate zum Router, eine Übersicht
+  „Reicht für …“ (4K, Videocalls, Gaming …) und ein Verlauf der letzten 20 Messungen.
 - **Updates** – App-Updater wie bei CleanMyMac: prüft alle Apps auf neue Versionen über den **App Store**
   (per App-Store-Nummer), die **Sparkle-Update-Feeds** der Hersteller, **GitHub-Releases** und **Update-Server** von
   Electron-Apps sowie **Homebrew**-Casks. Zeigt verfügbare Updates mit alter und neuer Version und startet sie auf
@@ -112,6 +115,7 @@ open build/Pulito.app
 | `Sources/Pulito/CloudScanner.swift` | Cloud-Bereinigung: lokale Kopien finden und entladen |
 | `Sources/Pulito/PerformanceScanner.swift` | Leistungsscan, größte Verbraucher, Wartungsaufgaben |
 | `Sources/Pulito/AppUpdater.swift` | App-Updater: App Store, Sparkle, GitHub, Homebrew |
+| `Sources/Pulito/SpeedTest.swift` | Internet-Speedtest mit networkQuality, Verlauf |
 | `Sources/Pulito/Report.swift` | Bericht als Markdown für KI, Export |
 | `Sources/Pulito/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
 | `Sources/Pulito/UpdateService.swift` | Sparkle-Updates |

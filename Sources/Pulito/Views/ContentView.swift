@@ -165,6 +165,7 @@ struct ModuleHost: View {
         case .junk: JunkStore.shared.hasScanned
         case .protection: ProtectionStore.shared.lastScan != nil
         case .performance: PerformanceStore.shared.lastScan != nil
+        case .speed: SpeedStore.shared.last != nil
         case .updates: AppUpdatesStore.shared.lastCheck != nil
         case .large: LargeFilesStore.shared.hasScanned
         case .cloud: CloudStore.shared.hasScanned
@@ -178,6 +179,7 @@ struct ModuleHost: View {
         case .junk: JunkStore.shared.isScanning
         case .protection: ProtectionStore.shared.isScanning
         case .performance: PerformanceStore.shared.isScanning
+        case .speed: SpeedStore.shared.isRunning
         case .updates: AppUpdatesStore.shared.isChecking
         case .large: LargeFilesStore.shared.isScanning
         case .cloud: CloudStore.shared.isScanning
@@ -190,6 +192,7 @@ struct ModuleHost: View {
         case .overview: CheckupStore.shared.isRunning ? CheckupStore.shared.step : nil
         case .protection: ProtectionStore.shared.isScanning ? "Prüfe \(ProtectionStore.shared.progress)" : nil
         case .updates: busy ? "Frage App Store und Hersteller ab …" : nil
+        case .speed: busy ? "Messe Download und Upload – etwa 20 Sekunden …" : SpeedStore.shared.error
         case .large: busy ? "Durchsuche deinen Benutzerordner …" : nil
         default: busy ? "Wird geprüft …" : nil
         }
@@ -201,6 +204,7 @@ struct ModuleHost: View {
         case .junk: Task { await JunkStore.shared.scan() }
         case .protection: Task { await ProtectionStore.shared.scan() }
         case .performance: Task { await PerformanceStore.shared.scan() }
+        case .speed: Task { await SpeedStore.shared.run() }
         case .updates: Task { await AppUpdatesStore.shared.check() }
         case .large: Task { await LargeFilesStore.shared.scan() }
         case .cloud: Task { await CloudStore.shared.scan() }
@@ -214,6 +218,7 @@ struct ModuleHost: View {
         case .junk: JunkView()
         case .protection: ProtectionView()
         case .performance: PerformanceView()
+        case .speed: SpeedView()
         case .updates: UpdatesView()
         case .large: LargeFilesView()
         case .cloud: CloudView()

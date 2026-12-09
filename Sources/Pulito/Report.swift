@@ -42,7 +42,7 @@ final class LargeFilesStore {
 // MARK: - Bericht
 
 enum ReportSection: CaseIterable {
-    case performance, updates, protection, junk, cloud, large, startup
+    case performance, speed, updates, protection, junk, cloud, large, startup
 }
 
 /// Momentaufnahme der Scan-Ergebnisse, damit der Bericht im Hintergrund gebaut werden kann.
@@ -59,6 +59,7 @@ private struct ReportSnapshot: Sendable {
     var perfCPU: [ProcessGroup] = []
     var perfMemory: [ProcessGroup] = []
     var updates: [AppUpdateItem]?
+    var speed: [SpeedResult] = []
     var largeMinMB = 0
     var largeAge = 0
     var diskFree: Int64 = 0
@@ -89,6 +90,7 @@ enum Report {
             perfCPU: PerformanceStore.shared.topCPU,
             perfMemory: PerformanceStore.shared.topMemory,
             updates: AppUpdatesStore.shared.lastCheck != nil ? AppUpdatesStore.shared.items : nil,
+            speed: SpeedStore.shared.history,
             largeMinMB: large.minMB, largeAge: large.age,
             diskFree: mon.diskFree, diskTotal: mon.diskTotal,
             memUsed: mon.memUsed, memTotal: mon.memTotal)
@@ -130,6 +132,7 @@ private enum ReportBuilder {
             case .cloud: md += cloud(s)
             case .performance: md += performance(s)
             case .updates: md += updates(s)
+            case .speed: md += speed(s)
             case .startup: md += startup()
             }
         }
@@ -160,6 +163,28 @@ private enum ReportBuilder {
         for c in cats where !c.items.isEmpty {
             md += "### \(c.title) – \(FileUtils.format(c.total)), \(c.items.count) Einträge\n\n_\(c.detail)_\n\n"
             md += itemTable(c.items, withDate: false)
+        }
+        return md
+    }
+
+    // Internet
+    private static func speed(_ s: ReportSnapshot) -> String {
+        var md = "## Internetverbindung\n\n"
+        guard let r = s.speed.first else { return md + "_Nicht gemessen._\n\n" }
+        md += "Letzte Messung (\(r.date.formatted(date: .abbreviated, time: .shortened)), Apple-Messserver, macOS networkQuality):\n\n"
+        md += "| Wert | Ergebnis |\n|---|---|\n"
+        md += String(format: "| Download | %.1f Mbit/s |\n| Upload | %.1f Mbit/s |\n| Latenz (Leerlauf) | %.0f ms |\n", r.download, r.upload, r.latency)
+        md += String(format: "| Reaktionsfähigkeit unter Last | %.0f RPM (%@) |\n", r.responsiveness, r.responsivenessLabel)
+        md += "| Verbindung | \(r.connection)"
+        if let rssi = r.wifiRSSI { md += ", Signal \(rssi) dBm (\(r.signalLabel ?? ""))" }
+        if let rate = r.wifiRate, rate > 0 { md += String(format: ", %.0f Mbit/s zum Router", rate) }
+        md += " |\n\n"
+        if s.speed.count > 1 {
+            md += "Verlauf:\n\n| Zeitpunkt | Download | Upload | Latenz |\n|---|---|---|---|\n"
+            for h in s.speed.prefix(10) {
+                md += "| \(h.date.formatted(date: .abbreviated, time: .shortened)) | " + String(format: "%.1f | %.1f | %.0f ms", h.download, h.upload, h.latency) + " |\n"
+            }
+            md += "\n"
         }
         return md
     }
