@@ -6,6 +6,15 @@
     <description>Updates für Pulito</description>
     <language>de</language>
     <item>
+      <title>Pulito 1.4</title>
+      <pubDate>Wed, 09 Dec 2026 10:09:52 GMT</pubDate>
+      <sparkle:version>140</sparkle:version>
+      <sparkle:shortVersionString>1.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>MacPutz heißt jetzt Pulito – und kann Cloud-Speicher entlasten.</p><ul><li><b>Neuer Name:</b> Pulito. Die App benennt sich nach dem Update beim ersten Start selbst um</li><li><b>Cloud-Bereinigung:</b> iCloud Drive, Google Drive, OneDrive und Dropbox – lokale Kopien entfernen, die Dateien bleiben in der Cloud</li><li><b>Gespiegelte Ordner</b> erkennen (z. B. Google Drive „Spiegeln“) mit Tipp zum Platzsparen</li><li>Cloud-Teil auch im Bericht für deine KI</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Pulito/releases/download/v1.4/Pulito-1.4.dmg" type="application/octet-stream" sparkle:edSignature="3FNUEW85p/OY6G90M3ZA6YA2QGxD0xX8H5inSPkxAMWyxAizLIIAV2fSbEVXkPKvJWSqoDC5244JD4nq8Q7kAw==" length="1822557" />
+    </item>
+    <item>
       <title>MacPutz 1.3</title>
       <pubDate>Wed, 09 Dec 2026 09:59:11 GMT</pubDate>
       <sparkle:version>130</sparkle:version>
