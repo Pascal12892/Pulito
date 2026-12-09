@@ -2,16 +2,16 @@
 import PackageDescription
 
 let package = Package(
-    name: "MacPutz",
+    name: "Pulito",
     platforms: [.macOS(.v14)],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
     ],
     targets: [
         .executableTarget(
-            name: "MacPutz",
+            name: "Pulito",
             dependencies: [.product(name: "Sparkle", package: "Sparkle")],
-            path: "Sources/MacPutz",
+            path: "Sources/Pulito",
             linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]
         ),
     ]

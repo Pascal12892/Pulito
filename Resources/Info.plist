@@ -5,15 +5,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>de</string>
 	<key>CFBundleDisplayName</key>
-	<string>MacPutz</string>
+	<string>Pulito</string>
 	<key>CFBundleExecutable</key>
-	<string>MacPutz</string>
+	<string>Pulito</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>de.pascallupo.MacPutz</string>
 	<key>CFBundleName</key>
-	<string>MacPutz</string>
+	<string>Pulito</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -29,7 +29,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/Pascal12892/MacPutz/main/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/Pascal12892/Pulito/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>fz0ibD8awBcoJUFNAm0VjlQeQd43yZ6dN0xN0bqO0Co=</string>
 	<key>SUScheduledCheckInterval</key>

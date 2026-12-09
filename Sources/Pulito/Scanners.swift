@@ -8,6 +8,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     case overview = "Übersicht"
     case junk = "Systemmüll"
     case protection = "Schutz"
+    case cloud = "Cloud"
     case large = "Große Dateien"
     case uninstall = "Deinstallieren"
     case startup = "Autostart"
@@ -18,6 +19,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .overview: "gauge.with.dots.needle.33percent"
         case .junk: "trash"
         case .protection: "shield.lefthalf.filled"
+        case .cloud: "icloud"
         case .large: "doc.badge.ellipsis"
         case .uninstall: "app.badge.checkmark"
         case .startup: "power"
@@ -82,7 +84,7 @@ enum JunkScanner {
 
     static func scanAll() -> [JunkCategory] {
         let home = FileUtils.home
-        let ownBundle = Bundle.main.bundleIdentifier ?? "local.macputz.app"
+        let ownBundle = Bundle.main.bundleIdentifier ?? "local.pulito.app"
         return sources.map { s in
             var items: [CleanItem] = []
             for root in s.roots {

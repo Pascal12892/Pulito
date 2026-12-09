@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Design/AppIcon-1024.png" width="128" alt="MacPutz-Symbol">
+  <img src="Design/AppIcon-1024.png" width="128" alt="Pulito-Symbol">
 </p>
 
-<h1 align="center">MacPutz</h1>
+<h1 align="center">Pulito</h1>
 
 <p align="center">
   Aufräumen, Platz schaffen und den Mac im Blick behalten – mit Symbol in der Menüleiste.<br>
@@ -33,6 +33,11 @@
     starten; Programme mit ungültiger Signatur; verwaiste Dienste; installierte Konfigurationsprofile.
     Funde lassen sich direkt in den Papierkorb verschieben.
   - Kein Ersatz für einen Virenscanner mit Signatur-Datenbank – den Grundschutz übernimmt XProtect.
+- **Cloud** – Cloud-Bereinigung für iCloud Drive, Google Drive, OneDrive, Dropbox & Co.: zeigt, welche Cloud-Dateien
+  auf dem Mac Platz belegen, und entfernt per **Download entfernen** nur die lokale Kopie – die Datei bleibt in der
+  Cloud und lädt beim Öffnen wieder herunter. Filter nach letzter Nutzung. Erkennt auch Dienste im Modus „Spiegeln“
+  (z. B. Google Drive in `~/Meine Ablage`), zeigt deren Größe und erklärt, wie man auf „Streamen“ umstellt.
+  In der App und im Bericht steht statt des Cloud-Ordnernamens (der z. B. die E-Mail-Adresse enthält) nur der Dienstname.
 - **Große Dateien** – Platzfresser ab 100 MB, 500 MB, 1 GB oder 5 GB finden, auf Wunsch nur solche, die seit Monaten
   nicht benutzt wurden.
 - **Deinstallieren** – eine App samt ihrer Reste in `~/Library` (Application Support, Caches, Einstellungen,
@@ -44,24 +49,24 @@
   *Für KI kopieren* und in ChatGPT, Claude & Co. einfügen, oder *Als Datei sichern …* (`.md`) und hochladen.
   Die KI erklärt dann, was einzelne Dateien und Dienste sind und ob man sie löschen kann.
   Enthalten sind nur Namen, Pfade, Größen und Signaturen (Benutzerordner als `~`), keine Dateiinhalte.
-  Auch per Terminal: `/Applications/MacPutz.app/Contents/MacOS/MacPutz --report ~/Desktop/bericht.md`
+  Auch per Terminal: `/Applications/Pulito.app/Contents/MacOS/Pulito --report ~/Desktop/bericht.md`
 - **Menüleiste** – CPU-Last direkt im Symbol, beim Klick CPU, RAM, freier Speicher, Akku, Systemmüll und Schutzstatus.
 - **Automatische Updates** über [Sparkle](https://sparkle-project.org) – neue Versionen kommen von selbst.
 
 ### Sicherheit
 
-- Nichts wird endgültig gelöscht: MacPutz verschiebt alles in den **Papierkorb**.
+- Nichts wird endgültig gelöscht: Pulito verschiebt alles in den **Papierkorb**.
 - Systemordner (`/System`, `/usr`, `/bin` …) und die Hauptordner im Benutzerordner werden nie angefasst.
 - Vor jedem Aufräumen eine Vorschau und eine Rückfrage.
-- Für Mail-Anhänge und manche Container braucht MacPutz **Festplattenvollzugriff**
+- Für Mail-Anhänge und manche Container braucht Pulito **Festplattenvollzugriff**
   (*Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff*). Ohne ihn werden diese Ordner einfach übersprungen.
 
 ## Download
 
-Die aktuelle Version gibt es unter [Releases](https://github.com/Pascal12892/MacPutz/releases/latest):
-`MacPutz-<Version>.dmg` öffnen und MacPutz in „Programme“ ziehen.
+Die aktuelle Version gibt es unter [Releases](https://github.com/Pascal12892/Pulito/releases/latest):
+`Pulito-<Version>.dmg` öffnen und Pulito in „Programme“ ziehen.
 
-MacPutz ist ohne Apple-Entwicklerkonto signiert. Beim ersten Start daher **Rechtsklick › Öffnen** wählen
+Pulito ist ohne Apple-Entwicklerkonto signiert. Beim ersten Start daher **Rechtsklick › Öffnen** wählen
 (oder in *Systemeinstellungen › Datenschutz & Sicherheit* auf „Trotzdem öffnen“ klicken). Danach startet
 die App normal und aktualisiert sich selbst.
 
@@ -73,20 +78,21 @@ Swift Package mit SwiftUI, keine Xcode-Projektdatei nötig.
 
 ```bash
 swift run                    # zum Ausprobieren (ohne Updater)
-Scripts/package-app.sh       # baut build/MacPutz.app und dist/MacPutz-<Version>.dmg
-open build/MacPutz.app
+Scripts/package-app.sh       # baut build/Pulito.app und dist/Pulito-<Version>.dmg
+open build/Pulito.app
 ```
 
 | Datei | Inhalt |
 | --- | --- |
-| `Sources/MacPutz/MacPutzApp.swift` | Einstieg: Hauptfenster, Menüleiste, Einstellungen |
-| `Sources/MacPutz/SystemMonitor.swift` | CPU, RAM, Speicher, Akku |
-| `Sources/MacPutz/Scanners.swift` | Systemmüll, große Dateien, App-Reste, Autostart |
-| `Sources/MacPutz/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
-| `Sources/MacPutz/Report.swift` | Bericht als Markdown für KI, Export |
-| `Sources/MacPutz/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
-| `Sources/MacPutz/UpdateService.swift` | Sparkle-Updates |
-| `Sources/MacPutz/Views/` | Oberfläche |
+| `Sources/Pulito/PulitoApp.swift` | Einstieg: Hauptfenster, Menüleiste, Einstellungen |
+| `Sources/Pulito/SystemMonitor.swift` | CPU, RAM, Speicher, Akku |
+| `Sources/Pulito/Scanners.swift` | Systemmüll, große Dateien, App-Reste, Autostart |
+| `Sources/Pulito/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
+| `Sources/Pulito/CloudScanner.swift` | Cloud-Bereinigung: lokale Kopien finden und entladen |
+| `Sources/Pulito/Report.swift` | Bericht als Markdown für KI, Export |
+| `Sources/Pulito/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
+| `Sources/Pulito/UpdateService.swift` | Sparkle-Updates |
+| `Sources/Pulito/Views/` | Oberfläche |
 | `Resources/Info.plist` | Version, Bundle-ID, Update-Feed |
 | `appcast.xml` | Update-Liste, die installierte Apps abfragen |
 
@@ -106,12 +112,18 @@ open build/MacPutz.app
    Das Skript setzt Version und Build-Nummer, baut die DMG, signiert sie mit dem Update-Schlüssel aus dem
    Schlüsselbund (Konto `de.pascallupo.MacPutz`), trägt sie in `appcast.xml` ein, pusht und legt das
    GitHub-Release an. Installierte Apps finden das Update innerhalb eines Tages von selbst
-   (oder sofort über *MacPutz › Nach Updates suchen …*).
+   (oder sofort über *Pulito › Nach Updates suchen …*).
 
 > Der private Update-Schlüssel liegt nur im Schlüsselbund dieses Macs. Ohne ihn können keine Updates
 > mehr signiert werden – sichern mit
 > `.build/artifacts/sparkle/Sparkle/bin/generate_keys --account de.pascallupo.MacPutz -x schluessel.txt`
 > (die Datei sicher aufbewahren, nicht ins Repository legen).
+
+## Name
+
+Bis Version 1.3 hieß die App **MacPutz**. Die interne Kennung (`de.pascallupo.MacPutz`) ist geblieben, damit
+Updates, Einstellungen und der Update-Schlüssel weiter funktionieren. Eine installierte `MacPutz.app` benennt sich
+nach dem Update beim ersten Start selbst in `Pulito.app` um.
 
 ## Lizenz
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Veröffentlicht eine neue Version von MacPutz – alles in einem Schritt:
+# Veröffentlicht eine neue Version von Pulito – alles in einem Schritt:
 #
 #   Scripts/release.sh 1.1 notes.md
 #
@@ -34,7 +34,7 @@ fi
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$PLIST"
 
 Scripts/package-app.sh
-DMG="dist/MacPutz-$VERSION.dmg"
+DMG="dist/Pulito-$VERSION.dmg"
 
 SIGN_UPDATE="$(find .build/artifacts -path "*Sparkle/bin/sign_update" -type f | head -1)"
 [ -x "$SIGN_UPDATE" ] || { echo "sign_update nicht gefunden"; exit 1; }
@@ -55,9 +55,9 @@ for line in open(notes_path, encoding="utf-8").read().splitlines():
     text = re.sub(r"`(.+?)`", r"<code>\1</code>", text)
     (items if is_item else paragraphs).append(text)
 body = "".join(f"<p>{p}</p>" for p in paragraphs) + ("<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else "")
-url = f"https://github.com/Pascal12892/MacPutz/releases/download/v{version}/MacPutz-{version}.dmg"
+url = f"https://github.com/Pascal12892/Pulito/releases/download/v{version}/Pulito-{version}.dmg"
 item = f"""    <item>
-      <title>MacPutz {version}</title>
+      <title>Pulito {version}</title>
       <pubDate>{formatdate(localtime=False, usegmt=True)}</pubDate>
       <sparkle:version>{build}</sparkle:version>
       <sparkle:shortVersionString>{version}</sparkle:shortVersionString>
@@ -70,12 +70,12 @@ xml = open(path, encoding="utf-8").read()
 marker = "    <language>de</language>\n"
 xml = xml.replace(marker, marker + item, 1)
 open(path, "w", encoding="utf-8").write(xml)
-print(f"appcast.xml: MacPutz {version} (Build {build}) eingetragen")
+print(f"appcast.xml: Pulito {version} (Build {build}) eingetragen")
 PY
 
 git add -A
-git commit -m "MacPutz $VERSION"
+git commit -m "Pulito $VERSION"
 git tag "v$VERSION"
 git push origin HEAD --tags
-gh release create "v$VERSION" "$DMG" --title "MacPutz $VERSION" --notes-file "$NOTES"
-echo "Veröffentlicht: MacPutz $VERSION"
+gh release create "v$VERSION" "$DMG" --title "Pulito $VERSION" --notes-file "$NOTES"
+echo "Veröffentlicht: Pulito $VERSION"

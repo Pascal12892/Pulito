@@ -62,7 +62,7 @@ struct ProtectionView: View {
                         }
                     }
                     Section {
-                        Text("MacPutz erkennt bekannte Adware-Familien, verdächtige Hintergrunddienste und veränderte Apps. Einen vollwertigen Virenscanner mit ständig aktualisierter Datenbank ersetzt das nicht – den Grundschutz übernimmt Apples XProtect, das oben mitgeprüft wird.")
+                        Text("Pulito erkennt bekannte Adware-Familien, verdächtige Hintergrunddienste und veränderte Apps. Einen vollwertigen Virenscanner mit ständig aktualisierter Datenbank ersetzt das nicht – den Grundschutz übernimmt Apples XProtect, das oben mitgeprüft wird.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }

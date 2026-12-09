@@ -24,7 +24,7 @@ struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: "sparkles").foregroundStyle(Color.accentColor)
-                Text("MacPutz").font(.headline)
+                Text("Pulito").font(.headline)
                 Spacer()
                 Text(Date.now, format: .dateTime.hour().minute()).foregroundStyle(.secondary).font(.caption)
             }
@@ -83,13 +83,13 @@ struct MenuBarView: View {
             Divider()
 
             HStack {
-                Button { open(.overview) } label: { Label("MacPutz öffnen", systemImage: "macwindow") }
+                Button { open(.overview) } label: { Label("Pulito öffnen", systemImage: "macwindow") }
                 Spacer()
                 Menu {
                     Button("Nach Updates suchen …") { updates.checkForUpdates() }
                         .disabled(!updates.canCheckForUpdates)
                     Divider()
-                    Button("MacPutz beenden") { NSApp.terminate(nil) }
+                    Button("Pulito beenden") { NSApp.terminate(nil) }
                 } label: { Image(systemName: "ellipsis.circle") }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             }

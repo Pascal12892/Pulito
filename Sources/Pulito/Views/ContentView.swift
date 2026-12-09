@@ -14,6 +14,7 @@ struct ContentView: View {
             case .overview: OverviewView()
             case .junk: JunkView()
             case .protection: ProtectionView()
+            case .cloud: CloudView()
             case .large: LargeFilesView()
             case .uninstall: UninstallView()
             case .startup: StartupView()
@@ -39,6 +40,7 @@ struct OverviewView: View {
                     ReportButton(sections: ReportSection.allCases, title: "Gesamtbericht") {
                         if !protection.isScanning, protection.lastScan == nil { await protection.scan() }
                         if !junk.hasScanned { await junk.scan() }
+                        if !CloudStore.shared.hasScanned { await CloudStore.shared.scan() }
                     }
                 }
 

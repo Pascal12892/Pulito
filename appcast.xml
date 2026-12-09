@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>MacPutz</title>
-    <link>https://github.com/Pascal12892/MacPutz</link>
-    <description>Updates für MacPutz</description>
+    <title>Pulito</title>
+    <link>https://github.com/Pascal12892/Pulito</link>
+    <description>Updates für Pulito</description>
     <language>de</language>
     <item>
       <title>MacPutz 1.3</title>

@@ -16,7 +16,7 @@ enum FileUtils {
     static var fm: FileManager { FileManager.default }
     static var home: URL { fm.homeDirectoryForCurrentUser }
 
-    /// Pfade, die MacPutz niemals anfasst.
+    /// Pfade, die Pulito niemals anfasst.
     private static let protectedPrefixes = [
         "/System", "/usr", "/bin", "/sbin", "/etc", "/private/var/db",
         "/Library/Apple", "/Library/Extensions",

@@ -1,6 +1,6 @@
 # Drittanbieter – Third-Party Notices
 
-MacPutz enthält folgende Software anderer Autoren:
+Pulito enthält folgende Software anderer Autoren:
 
 ## Sparkle
 

@@ -1,22 +1,22 @@
 #!/bin/bash
-# Baut MacPutz (Apple Silicon und Intel) und verpackt ihn:
-#   build/MacPutz.app
-#   dist/MacPutz-<Version>.dmg  (App + Verknüpfung zu „Programme“)
+# Baut Pulito (Apple Silicon und Intel) und verpackt ihn:
+#   build/Pulito.app
+#   dist/Pulito-<Version>.dmg  (App + Verknüpfung zu „Programme“)
 set -euo pipefail
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT"
 ARGS=(-c release --arch arm64 --arch x86_64)
 
-echo "1/3 Baue MacPutz (Release) …"
+echo "1/3 Baue Pulito (Release) …"
 swift build "${ARGS[@]}" 2>&1 | grep -E "error:|warning: .*deprecated|Build complete" || true
 BIN="$(swift build "${ARGS[@]}" --show-bin-path)"
-[ -x "$BIN/MacPutz" ] || { echo "Build fehlgeschlagen."; exit 1; }
+[ -x "$BIN/Pulito" ] || { echo "Build fehlgeschlagen."; exit 1; }
 
-APP="$PROJECT/build/MacPutz.app"
+APP="$PROJECT/build/Pulito.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
-cp "$BIN/MacPutz" "$APP/Contents/MacOS/MacPutz"
+cp "$BIN/Pulito" "$APP/Contents/MacOS/Pulito"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
@@ -32,9 +32,9 @@ echo "3/3 Erzeuge DMG …"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")
 STAGE="$PROJECT/build/dmg"
 rm -rf "$STAGE" && mkdir -p "$STAGE" dist
-ditto "$APP" "$STAGE/MacPutz.app"
+ditto "$APP" "$STAGE/Pulito.app"
 ln -s /Applications "$STAGE/Programme"
-DMG="$PROJECT/dist/MacPutz-$VERSION.dmg"
+DMG="$PROJECT/dist/Pulito-$VERSION.dmg"
 rm -f "$DMG"
-hdiutil create -volname "MacPutz $VERSION" -srcfolder "$STAGE" -ov -format ULMO "$DMG" >/dev/null
+hdiutil create -volname "Pulito $VERSION" -srcfolder "$STAGE" -ov -format ULMO "$DMG" >/dev/null
 echo "Fertig: $DMG ($(du -h "$DMG" | cut -f1))"

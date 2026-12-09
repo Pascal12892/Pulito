@@ -42,7 +42,7 @@ final class LargeFilesStore {
 // MARK: - Bericht
 
 enum ReportSection: CaseIterable {
-    case protection, junk, large, startup
+    case protection, junk, cloud, large, startup
 }
 
 /// Momentaufnahme der Scan-Ergebnisse, damit der Bericht im Hintergrund gebaut werden kann.
@@ -53,6 +53,8 @@ private struct ReportSnapshot: Sendable {
     var findings: [Finding] = []
     var protectionDate: Date?
     var large: [CleanItem]?
+    var cloud: [CloudProvider]?
+    var cloudAge = 0
     var largeMinMB = 0
     var largeAge = 0
     var diskFree: Int64 = 0
@@ -77,6 +79,8 @@ enum Report {
             findings: prot.findings,
             protectionDate: prot.lastScan,
             large: large.hasScanned ? large.items : nil,
+            cloud: CloudStore.shared.hasScanned ? CloudStore.shared.providers : nil,
+            cloudAge: CloudStore.shared.age,
             largeMinMB: large.minMB, largeAge: large.age,
             diskFree: mon.diskFree, diskTotal: mon.diskTotal,
             memUsed: mon.memUsed, memTotal: mon.memTotal)
@@ -88,7 +92,7 @@ private enum ReportBuilder {
     static let maxPerList = 40
 
     static func markdown(_ s: ReportSnapshot) -> String {
-        var md = "# MacPutz-Bericht\n\n"
+        var md = "# Pulito-Bericht\n\n"
         md += "- **Erstellt:** \(Date().formatted(date: .long, time: .shortened))\n"
         md += "- **Mac:** \(sysctl("hw.model")) · \(ProcessInfo.processInfo.operatingSystemVersionString)\n"
         md += "- **Festplatte:** \(FileUtils.format(s.diskFree)) frei von \(FileUtils.format(s.diskTotal))\n"
@@ -98,7 +102,7 @@ private enum ReportBuilder {
         md += """
         ## Anleitung für die KI
 
-        Dieser Bericht stammt von **MacPutz**, einer Aufräum- und Schutz-App für macOS. Bitte hilf mir, die Einträge zu verstehen:
+        Dieser Bericht stammt von **Pulito**, einer Aufräum- und Schutz-App für macOS. Bitte hilf mir, die Einträge zu verstehen:
 
         1. Erkläre bei jedem Eintrag kurz, **was er ist** und **zu welcher App oder welchem Dienst** er gehört.
         2. Sag, ob ich ihn **gefahrlos löschen** kann, ob er danach **neu angelegt** wird und was beim Löschen passiert.
@@ -115,10 +119,11 @@ private enum ReportBuilder {
             case .protection: md += protection(s)
             case .junk: md += junk(s)
             case .large: md += large(s)
+            case .cloud: md += cloud(s)
             case .startup: md += startup()
             }
         }
-        md += "---\n_Erstellt mit MacPutz. Es wurden nur Namen, Pfade, Größen und Signaturen gelesen – keine Dateiinhalte._\n"
+        md += "---\n_Erstellt mit Pulito. Es wurden nur Namen, Pfade, Größen und Signaturen gelesen – keine Dateiinhalte._\n"
         return md
     }
 
@@ -145,6 +150,35 @@ private enum ReportBuilder {
         for c in cats where !c.items.isEmpty {
             md += "### \(c.title) – \(FileUtils.format(c.total)), \(c.items.count) Einträge\n\n_\(c.detail)_\n\n"
             md += itemTable(c.items, withDate: false)
+        }
+        return md
+    }
+
+    // Cloud
+    private static func cloud(_ s: ReportSnapshot) -> String {
+        var md = "## Cloud-Speicher (lokal heruntergeladene Dateien)\n\n"
+        guard let providers = s.cloud else { return md + "_Nicht geprüft._\n\n" }
+        if providers.isEmpty { return md + "Keine Cloud-Dienste gefunden.\n\n" }
+        md += "Diese Dateien liegen in der Cloud **und** belegen Platz auf dem Mac. „Download entfernen“ gibt den Platz frei, die Datei bleibt in der Cloud.\n\n"
+        for p in providers {
+            md += "### \(p.name)\n\n"
+            if let err = p.error { md += "_\(err)_\n\n"; continue }
+            if let hint = p.mirrorHint {
+                md += "Gespiegelt: \(FileUtils.format(p.mirroredSize)) liegen vollständig lokal in `~/\(p.root.lastPathComponent)`. \(hint)\n\n"
+                continue
+            }
+            md += "\(FileUtils.format(p.localSize)) lokal in \(p.items.count) Dateien · \(p.cloudOnlyCount) Dateien nur in der Cloud (\(FileUtils.format(p.cloudOnlySize)))"
+            if p.notUploaded > 0 { md += " · \(p.notUploaded) noch nicht hochgeladen" }
+            md += "\n\n"
+            if p.items.isEmpty { continue }
+            // Pfade relativ zum Dienst, damit z. B. keine E-Mail-Adresse aus dem Ordnernamen im Bericht steht
+            let rel = p.items.map { item -> CleanItem in
+                var c = item
+                c = CleanItem(url: URL(fileURLWithPath: "/" + p.name + String(item.url.path.dropFirst(p.root.path.count))),
+                              size: item.size, selected: item.selected, date: item.date)
+                return c
+            }
+            md += itemTable(rel, withDate: true).replacingOccurrences(of: "`/" + p.name, with: "`" + p.name)
         }
         return md
     }
@@ -220,7 +254,7 @@ enum ReportExporter {
     static func save(_ text: String) {
         let panel = NSSavePanel()
         let date = Date().formatted(.iso8601.year().month().day())
-        panel.nameFieldStringValue = "MacPutz-Bericht-\(date).md"
+        panel.nameFieldStringValue = "Pulito-Bericht-\(date).md"
         panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
         panel.canCreateDirectories = true
         NSApp.activate(ignoringOtherApps: true)

@@ -49,6 +49,8 @@ struct StatBar: View {
 struct FileRow: View {
     @Binding var item: CleanItem
     var showPath = true
+    /// Ersetzt den angezeigten Ordnerpfad (z. B. „Google Drive/Projekte“ statt des echten Pfads).
+    var displayPath: String? = nil
 
     var body: some View {
         HStack(spacing: 10) {
@@ -58,7 +60,7 @@ struct FileRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(item.name).lineLimit(1).truncationMode(.middle)
                 if showPath {
-                    Text(item.url.deletingLastPathComponent().path.replacingOccurrences(of: FileUtils.home.path, with: "~"))
+                    Text(displayPath ?? item.url.deletingLastPathComponent().path.replacingOccurrences(of: FileUtils.home.path, with: "~"))
                         .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 }
             }
