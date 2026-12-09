@@ -6,6 +6,15 @@
     <description>Updates für Pulito</description>
     <language>de</language>
     <item>
+      <title>Pulito 1.7</title>
+      <pubDate>Wed, 09 Dec 2026 10:38:04 GMT</pubDate>
+      <sparkle:version>170</sparkle:version>
+      <sparkle:shortVersionString>1.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neue Oberfläche.</p><ul><li><b>Eigener Farbverlauf</b> für jeden Bereich, weiche Übergänge beim Wechseln</li><li><b>Startseiten</b> mit Glas-Emblem, Stichpunkten und großem runden Scan-Knopf</li><li><b>Rundum-Check:</b> prüft Müll, Schutz, Leistung und Updates auf einmal, mit Zusammenfassung</li><li><b>Ergebnisse als Glas-Karten</b> mit rundem Aktionsknopf (Aufräumen, Entfernen, Deinstallieren …)</li><li>Seitenleiste mit Abzeichen und Live-Werten für CPU, RAM und SSD</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/Pulito/releases/download/v1.7/Pulito-1.7.dmg" type="application/octet-stream" sparkle:edSignature="M8QcGSZGOSKQxCxQe3PMw3qH20spcgVfIzByDVZA+uJwxyNERKTOctJTKzSgONVmGY7Afz3CPHqCniBS7oe4BQ==" length="2267719" />
+    </item>
+    <item>
       <title>Pulito 1.6</title>
       <pubDate>Wed, 09 Dec 2026 10:23:16 GMT</pubDate>
       <sparkle:version>160</sparkle:version>
