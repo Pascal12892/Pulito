@@ -6,6 +6,15 @@
     <description>Updates für MacPutz</description>
     <language>de</language>
     <item>
+      <title>MacPutz 1.1</title>
+      <pubDate>Wed, 09 Dec 2026 09:46:55 GMT</pubDate>
+      <sparkle:version>110</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Neues App-Icon.</p><ul><li><b>Besen-Logo</b> statt Funken</li></ul>]]></description>
+      <enclosure url="https://github.com/Pascal12892/MacPutz/releases/download/v1.1/MacPutz-1.1.dmg" type="application/octet-stream" sparkle:edSignature="07uxxobzLDrw0wiLyjHkrZZddeYPmzfmPNqm9KGe077/VpyHr3DFLpSIjpj0s7wuj5B0FQ+Kd3zgN+7AiChNCQ==" length="1428818" />
+    </item>
+    <item>
       <title>MacPutz 1.0</title>
       <pubDate>Wed, 09 Dec 2026 09:35:35 GMT</pubDate>
       <sparkle:version>100</sparkle:version>
