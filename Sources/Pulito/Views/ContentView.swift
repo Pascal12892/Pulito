@@ -16,6 +16,7 @@ struct ContentView: View {
             case .protection: ProtectionView()
             case .cloud: CloudView()
             case .performance: PerformanceView()
+            case .updates: UpdatesView()
             case .large: LargeFilesView()
             case .uninstall: UninstallView()
             case .startup: StartupView()
@@ -43,6 +44,7 @@ struct OverviewView: View {
                         if !junk.hasScanned { await junk.scan() }
                         if !CloudStore.shared.hasScanned { await CloudStore.shared.scan() }
                         if PerformanceStore.shared.lastScan == nil { await PerformanceStore.shared.scan() }
+                        if AppUpdatesStore.shared.lastCheck == nil { await AppUpdatesStore.shared.check() }
                     }
                 }
 

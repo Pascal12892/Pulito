@@ -42,7 +42,7 @@ final class LargeFilesStore {
 // MARK: - Bericht
 
 enum ReportSection: CaseIterable {
-    case performance, protection, junk, cloud, large, startup
+    case performance, updates, protection, junk, cloud, large, startup
 }
 
 /// Momentaufnahme der Scan-Ergebnisse, damit der Bericht im Hintergrund gebaut werden kann.
@@ -58,6 +58,7 @@ private struct ReportSnapshot: Sendable {
     var perfChecks: [PerfCheck]?
     var perfCPU: [ProcessGroup] = []
     var perfMemory: [ProcessGroup] = []
+    var updates: [AppUpdateItem]?
     var largeMinMB = 0
     var largeAge = 0
     var diskFree: Int64 = 0
@@ -87,6 +88,7 @@ enum Report {
             perfChecks: PerformanceStore.shared.lastScan != nil ? PerformanceStore.shared.checks : nil,
             perfCPU: PerformanceStore.shared.topCPU,
             perfMemory: PerformanceStore.shared.topMemory,
+            updates: AppUpdatesStore.shared.lastCheck != nil ? AppUpdatesStore.shared.items : nil,
             largeMinMB: large.minMB, largeAge: large.age,
             diskFree: mon.diskFree, diskTotal: mon.diskTotal,
             memUsed: mon.memUsed, memTotal: mon.memTotal)
@@ -127,6 +129,7 @@ private enum ReportBuilder {
             case .large: md += large(s)
             case .cloud: md += cloud(s)
             case .performance: md += performance(s)
+            case .updates: md += updates(s)
             case .startup: md += startup()
             }
         }
@@ -159,6 +162,33 @@ private enum ReportBuilder {
             md += itemTable(c.items, withDate: false)
         }
         return md
+    }
+
+    // Updates
+    private static func updates(_ s: ReportSnapshot) -> String {
+        var md = "## App-Updates\n\n"
+        guard let items = s.updates else { return md + "_Nicht geprüft._\n\n" }
+        let avail = items.filter { $0.state == .available }
+        md += "\(items.count) Apps geprüft, \(avail.count) Updates verfügbar.\n\n"
+        md += "| App | Installiert | Neueste | Status | Quelle |\n|---|---|---|---|---|\n"
+        let order: [UpdateState] = [.available, .notListed]
+        let sorted = items.sorted { a, b in
+            let ia = order.firstIndex(of: a.state) ?? 9, ib = order.firstIndex(of: b.state) ?? 9
+            return ia == ib ? a.name < b.name : ia < ib
+        }
+        for i in sorted {
+            let status: String = switch i.state {
+            case .available: "⬆️ Update verfügbar"
+            case .current: "aktuell"
+            case .notListed: "nicht mehr im App Store"
+            case .selfManaged: "aktualisiert sich selbst"
+            case .unknown: "keine Quelle erkannt"
+            case .failed(let why): why
+            }
+            let latest = i.state == .available ? (i.latest ?? "–") : "–"
+            md += "| \(cell(i.name)) | \(cell(i.installed)) | \(cell(latest)) | \(status) | \(cell(i.source.label)) |\n"
+        }
+        return md + "\n"
     }
 
     // Leistung

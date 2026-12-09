@@ -41,6 +41,12 @@
   - *Wartung:* DNS-Cache leeren, Arbeitsspeicher freigeben, Vorschau-Cache zurücksetzen, „Öffnen mit“-Liste neu
     aufbauen, Schriften-Cache leeren, Finder und Dock neu starten, lokale Time-Machine-Schnappschüsse ausdünnen,
     Spotlight-Index neu aufbauen. Aufgaben mit 🔒 fragen über macOS nach dem Admin-Passwort.
+- **Updates** – App-Updater wie bei CleanMyMac: prüft alle Apps auf neue Versionen über den **App Store**
+  (per App-Store-Nummer), die **Sparkle-Update-Feeds** der Hersteller, **GitHub-Releases** und **Update-Server** von
+  Electron-Apps sowie **Homebrew**-Casks. Zeigt verfügbare Updates mit alter und neuer Version und startet sie auf
+  dem passenden Weg (App Store öffnen, App mit Updater öffnen, Homebrew-Upgrade). Erkennt Apps, die sich selbst
+  aktualisieren (Chrome, Microsoft, Electron-Apps …), und App-Store-Apps, die es dort nicht mehr gibt.
+  Dafür fragt Pulito bei Apple und den Update-Servern der Hersteller die aktuelle Version ab – keine persönlichen Daten.
 - **Cloud** – Cloud-Bereinigung für iCloud Drive, Google Drive, OneDrive, Dropbox & Co.: zeigt, welche Cloud-Dateien
   auf dem Mac Platz belegen, und entfernt per **Download entfernen** nur die lokale Kopie – die Datei bleibt in der
   Cloud und lädt beim Öffnen wieder herunter. Filter nach letzter Nutzung. Erkennt auch Dienste im Modus „Spiegeln“
@@ -98,6 +104,7 @@ open build/Pulito.app
 | `Sources/Pulito/ProtectionScanner.swift` | Schutzscan: Sicherheitseinstellungen, Adware, Signaturen |
 | `Sources/Pulito/CloudScanner.swift` | Cloud-Bereinigung: lokale Kopien finden und entladen |
 | `Sources/Pulito/PerformanceScanner.swift` | Leistungsscan, größte Verbraucher, Wartungsaufgaben |
+| `Sources/Pulito/AppUpdater.swift` | App-Updater: App Store, Sparkle, GitHub, Homebrew |
 | `Sources/Pulito/Report.swift` | Bericht als Markdown für KI, Export |
 | `Sources/Pulito/FileUtils.swift` | Größen, Papierkorb, geschützte Pfade |
 | `Sources/Pulito/UpdateService.swift` | Sparkle-Updates |
